@@ -121,7 +121,7 @@ export default function GlassLogo({
           height={current.imgSize}
           className="object-contain w-auto h-full"
           style={{ maxHeight: `${current.imgSize}px` }}
-          priority
+          loading="eager"
         />
       </div>
     </div>
@@ -148,7 +148,7 @@ export default function GlassLogo({
       >
         acadence
         {accentDot && (
-          <span className={`${current.dot} rounded-full bg-rose-600 animate-pulse`} />
+          <span className={`${current.dot} rounded-full bg-brand-600 animate-pulse`} />
         )}
       </span>
     </div>

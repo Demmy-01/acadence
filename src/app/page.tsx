@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ProblemCollageSection from "@/components/ProblemCollageSection";
@@ -10,24 +7,23 @@ import FinalCTAAndFooter from "@/components/FinalCTAAndFooter";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#171717] selection:bg-[#171717] selection:text-[#FFFFFF]">
-      {/* 01. NAVIGATION */}
-      <Navigation variant="home" />
+    <main className="min-h-screen bg-ivory text-[#171717] selection:bg-[#171717] selection:text-[#FFFFFF]">
+      <Navigation />
 
-      {/* 02. HERO SECTION */}
+      {/* Hero — "Your final year. A clearer path." with orbiting progress cards */}
       <HeroSection />
 
-      {/* 03. SECTION ONE — 01 / THE PROBLEM (EDITORIAL COLLAGE) */}
+      {/* 01 / The problem — editorial collage */}
       <ProblemCollageSection />
 
-      {/* 04. SECTION TWO — 02 / THE SOLUTION (PRODUCT WORKSPACE PREVIEW) */}
+      {/* 02 / The solution — illustrative workspace preview */}
       <SolutionWorkspaceSection />
 
-      {/* 05. SECTION THREE — 05 / EVERY DISCIPLINE (INFINITE MARQUEE) */}
+      {/* 03 / Academic coverage — discipline marquee */}
       <BuiltForDisciplinesSection />
 
-      {/* 06. SECTION FOUR — FINAL CTA & FOOTER ("Begin Your Thesis Journey") */}
-      <FinalCTAAndFooter variant="home" />
+      {/* Final CTA & footer */}
+      <FinalCTAAndFooter />
     </main>
   );
 }

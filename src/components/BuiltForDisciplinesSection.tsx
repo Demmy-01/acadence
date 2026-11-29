@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   Code,
   Radio,
@@ -12,14 +14,18 @@ import {
   Vote,
   Dna,
   GraduationCap,
+  Stethoscope,
+  Feather,
   ArrowRight,
   Check,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
+import { Reveal } from "@/components/motion/Reveal";
 
 /* ================================================================== */
 /*  01. 10 Comprehensive Department Disciplines Dataset               */
 /* ================================================================== */
+
 export interface Discipline {
   id: string;
   name: string;
@@ -37,7 +43,7 @@ export interface Discipline {
 }
 
 export const disciplines: Discipline[] = [
-  // --- ROW 1 (5 Disciplines) ---
+  // --- ROW 1 ---
   {
     id: "computer-science",
     name: "Computer Science",
@@ -52,7 +58,7 @@ export const disciplines: Discipline[] = [
     fallbackImage: "/images/feature-studio.jpg",
     fallbackBg: "#0f172a",
     focus:
-      "System architecture diagrams, algorithmic complexity, API documentation, software testing proofs, and full technical dissertations.",
+      "Requirements, system architecture and database design, diagrams, implementation, test plans and the technical documentation your project report needs.",
   },
   {
     id: "mass-communication",
@@ -60,10 +66,10 @@ export const disciplines: Discipline[] = [
     tag: "Media & Journalism",
     iconName: "Radio",
     accentHex: "#e11d48", // Rose
-    accentBg: "bg-rose-600",
-    accentText: "text-rose-600",
-    accentBorder: "border-rose-500",
-    accentPill: "bg-rose-50 text-rose-800 border-rose-200",
+    accentBg: "bg-brand-600",
+    accentText: "text-brand-600",
+    accentBorder: "border-brand-500",
+    accentPill: "bg-brand-50 text-brand-800 border-brand-200",
     image: "/images/feature-workspace.jpg",
     fallbackImage: "/images/feature-workspace.jpg",
     fallbackBg: "#1c1917",
@@ -119,7 +125,24 @@ export const disciplines: Discipline[] = [
       "Econometric time-series modeling, fiscal policy simulations, panel data regression frameworks, and macroeconomic impact evaluations.",
   },
 
-  // --- ROW 2 (5 Disciplines) ---
+  {
+    id: "nursing",
+    name: "Nursing & Health Sciences",
+    tag: "Clinical & Public Health",
+    iconName: "Stethoscope",
+    accentHex: "#0284c7", // Sky
+    accentBg: "bg-sky-600",
+    accentText: "text-sky-600",
+    accentBorder: "border-sky-500",
+    accentPill: "bg-sky-50 text-sky-800 border-sky-200",
+    image: "/images/stage-05-submission.jpg",
+    fallbackImage: "/images/stage-05-submission.jpg",
+    fallbackBg: "#0c4a6e",
+    focus:
+      "Descriptive and cross-sectional study designs, ethical approval and consent, sampling of patients or communities, and careful interpretation of health data.",
+  },
+
+  // --- ROW 2 ---
   {
     id: "engineering",
     name: "Engineering",
@@ -150,7 +173,7 @@ export const disciplines: Discipline[] = [
     fallbackImage: "/images/stage-03-foundation.jpg",
     fallbackBg: "#2e1065",
     focus:
-      "Psychometric questionnaire validation, Likert scale statistical breakdowns, experimental control ethics, and behavioral observations.",
+      "Questionnaire design, Likert-scale analysis of your real responses, consent and ethical approval, and behavioural observation checklists.",
   },
   {
     id: "political-science",
@@ -190,15 +213,31 @@ export const disciplines: Discipline[] = [
     tag: "Pedagogy & Curriculum",
     iconName: "GraduationCap",
     accentHex: "#be123c", // Crimson
-    accentBg: "bg-rose-700",
-    accentText: "text-rose-700",
-    accentBorder: "border-rose-600",
-    accentPill: "bg-rose-50 text-rose-800 border-rose-200",
+    accentBg: "bg-brand-700",
+    accentText: "text-brand-700",
+    accentBorder: "border-brand-600",
+    accentPill: "bg-brand-50 text-brand-800 border-brand-200",
     image: "/images/stage-04-develop.jpg",
     fallbackImage: "/images/hero-scholar.jpg",
     fallbackBg: "#1c1917",
     focus:
       "Action research frameworks, instructional efficacy testing, student assessment metrics, and classroom intervention studies.",
+  },
+  {
+    id: "english-literature",
+    name: "English & Literary Studies",
+    tag: "Arts & Humanities",
+    iconName: "Feather",
+    accentHex: "#a16207", // Yellow-brown
+    accentBg: "bg-yellow-700",
+    accentText: "text-yellow-700",
+    accentBorder: "border-yellow-600",
+    accentPill: "bg-yellow-50 text-yellow-800 border-yellow-200",
+    image: "/images/hero-book-vibrant.jpg",
+    fallbackImage: "/images/hero-book-vibrant.jpg",
+    fallbackBg: "#422006",
+    focus:
+      "Close reading, theoretical frameworks, textual and stylistic analysis, and well-argued chapters with MLA or APA referencing.",
   },
 ];
 
@@ -225,6 +264,10 @@ function renderDisciplineIcon(iconName: string, className = "w-5 h-5") {
       return <Dna className={className} />;
     case "GraduationCap":
       return <GraduationCap className={className} />;
+    case "Stethoscope":
+      return <Stethoscope className={className} />;
+    case "Feather":
+      return <Feather className={className} />;
     default:
       return <Code className={className} />;
   }
@@ -242,17 +285,19 @@ function DisciplineImage({
 }) {
   const [currentSrc, setCurrentSrc] = useState(src);
 
+  // next/image serves a resized WebP/AVIF instead of the full original JPEG.
   return (
-    <img
+    <Image
       src={currentSrc}
       alt={alt}
-      loading="lazy"
+      fill
+      sizes="(max-width: 640px) 256px, 288px"
       onError={() => {
         if (currentSrc !== fallbackSrc) {
           setCurrentSrc(fallbackSrc);
         }
       }}
-      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+      className="object-cover transition-transform duration-700 group-hover:scale-110"
     />
   );
 }
@@ -272,7 +317,6 @@ function MarqueeCard({
   return (
     <button
       type="button"
-      role="button"
       aria-pressed={isSelected}
       aria-hidden={isAriaHidden ? "true" : undefined}
       tabIndex={isAriaHidden ? -1 : 0}
@@ -350,14 +394,15 @@ export default function BuiltForDisciplinesSection() {
     disciplines[0]
   );
 
-  // Divide the 10 disciplines into two rows of 5 for desktop infinite counter-marquee
-  const row1 = disciplines.slice(0, 5);
-  const row2 = disciplines.slice(5, 10);
+  // Two counter-scrolling rows on tablet/desktop
+  const half = Math.ceil(disciplines.length / 2);
+  const row1 = disciplines.slice(0, half);
+  const row2 = disciplines.slice(half);
 
   return (
     <section
       id="disciplines"
-      className="relative py-28 md:py-36 bg-[#F5F3EE] border-t border-[#E5E5E5] overflow-hidden"
+      className="relative py-20 sm:py-28 md:py-36 bg-ivory-deep border-t border-[#E5E5E5] overflow-hidden"
     >
       {/* Dynamic Scoped CSS for Pure CSS Infinite Marquees with Smooth Edge Masks */}
       <style jsx>{`
@@ -425,29 +470,31 @@ export default function BuiltForDisciplinesSection() {
         }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
         {/* ========================================================= */}
         {/* 01. SECTION HEADER                                        */}
         {/* ========================================================= */}
-        <div className="max-w-3xl mb-14 md:mb-18">
+        <Reveal className="max-w-3xl mb-12 md:mb-18">
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-white border border-[#E5E5E5] shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse" />
             <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#171717] uppercase">
-              05 / EVERY DISCIPLINE
+              03 / ACADEMIC COVERAGE
             </span>
           </div>
           <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#171717] leading-[1.08] mb-6">
             Different disciplines.{" "}
-            <span className="font-serif italic font-normal text-rose-600">
+            <span className="font-accent font-medium tracking-tight text-brand-600">
               One intelligent workspace.
             </span>
           </h2>
           <p className="text-base sm:text-lg text-[#333333] font-normal leading-relaxed">
-            Acadence adapts research methods, project structures, citation
-            formats, and faculty guidelines to your specific department and
-            institution. We are not just for Computer Science.
+            Sciences, arts, social sciences, management, engineering, health
+            and technology. Choose your department, upload your guideline or
+            supervisor&apos;s instructions, and Acadence shapes chapter
+            structure, methods and referencing around them. It is not just
+            for Computer Science.
           </p>
-        </div>
+        </Reveal>
       </div>
 
       {/* ========================================================= */}
@@ -510,7 +557,7 @@ export default function BuiltForDisciplinesSection() {
         {/* Mobile View (< 640px): Single Responsive Marquee Row */}
         <div className="flex sm:hidden marquee-row marquee-mask overflow-hidden py-2">
           <div className="flex gap-4 animate-marquee-left shrink-0">
-            {/* All 10 disciplines in a single continuous row */}
+            {/* All disciplines in a single continuous row */}
             {disciplines.map((d) => (
               <MarqueeCard
                 key={`mob-orig-${d.id}`}
@@ -536,9 +583,9 @@ export default function BuiltForDisciplinesSection() {
       {/* ========================================================= */}
       {/* 03. DEPARTMENT CONTEXT & TAILORED FRAMEWORK PANEL         */}
       {/* ========================================================= */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <Reveal className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
         <div
-          className="bg-[#FFFFFF] border rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-sm transition-colors duration-500"
+          className="bg-[#FFFFFF] border rounded-3xl p-6 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-sm transition-colors duration-500"
           style={{
             borderColor: `${selectedDiscipline.accentHex}40`,
             boxShadow: `0 18px 45px -12px ${selectedDiscipline.accentHex}20`,
@@ -547,7 +594,7 @@ export default function BuiltForDisciplinesSection() {
           {/* Left: Department Context & Methodological Framework */}
           <div className="max-w-2xl flex-1">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={selectedDiscipline.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -580,26 +627,26 @@ export default function BuiltForDisciplinesSection() {
                 <p className="text-sm sm:text-base text-[#444444] leading-relaxed">
                   {selectedDiscipline.focus}
                 </p>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
 
           {/* Right: Dynamic Department CTA Button */}
           <div className="shrink-0 w-full sm:w-auto">
-            <a
-              href="#solution"
+            <Link
+              href="/signup"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-xs font-bold uppercase tracking-wider text-white transition-all shadow-md hover:scale-[1.02] cursor-pointer"
               style={{
                 backgroundColor: selectedDiscipline.accentHex,
                 boxShadow: `0 10px 25px -5px ${selectedDiscipline.accentHex}60`,
               }}
             >
-              <span>Launch in {selectedDiscipline.name}</span>
+              <span>Start a {selectedDiscipline.name} project</span>
               <ArrowRight size={15} />
-            </a>
+            </Link>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

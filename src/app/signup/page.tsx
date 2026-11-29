@@ -14,9 +14,7 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   ArrowLeft,
-  BookOpen,
   Check,
 } from "lucide-react";
 import GlassLogo from "@/components/GlassLogo";
@@ -59,7 +57,7 @@ export default function SignupPage() {
 
   const getStrengthLabel = () => {
     if (password.length === 0) return { label: "Enter password", color: "bg-neutral-200", text: "text-neutral-400" };
-    if (strengthScore <= 1) return { label: "Weak", color: "bg-rose-500", text: "text-rose-600" };
+    if (strengthScore <= 1) return { label: "Weak", color: "bg-brand-500", text: "text-brand-600" };
     if (strengthScore === 2) return { label: "Fair", color: "bg-amber-500", text: "text-amber-600" };
     if (strengthScore === 3) return { label: "Good", color: "bg-blue-500", text: "text-blue-600" };
     return { label: "Strong & Defensible", color: "bg-emerald-500", text: "text-emerald-600" };
@@ -101,7 +99,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col lg:flex-row selection:bg-rose-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col lg:flex-row selection:bg-brand-500 selection:text-white">
       {/* LEFT COLUMN: Visual Brand Showcase (Desktop) */}
       <div className="hidden lg:flex lg:w-5/12 relative bg-[#171717] text-white flex-col justify-between p-12 lg:p-14 overflow-hidden">
         {/* Ambient atmospheric photo background */}
@@ -110,7 +108,7 @@ export default function SignupPage() {
             src="/images/hero-red-journal.jpg"
             alt="Academic Monograph"
             fill
-            priority
+            preload
             sizes="42vw"
             className="object-cover"
           />
@@ -118,7 +116,7 @@ export default function SignupPage() {
 
         {/* Gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/85 to-[#171717]/65" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-rose-900/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/30 via-transparent to-transparent" />
 
         {/* Top Header: Brand Logo & Back Link */}
         <div className="relative z-10 flex items-center justify-between">
@@ -135,47 +133,48 @@ export default function SignupPage() {
 
         {/* Center: Editorial Manifesto & Value Proposition */}
         <div className="relative z-10 my-auto py-10 max-w-md">
-          <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/30 text-rose-300 text-xs font-mono font-medium tracking-wider uppercase backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <span>Free For University Students</span>
-            <span className="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full font-bold">
+          <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-brand-950/80 border border-brand-500/30 text-brand-300 text-xs font-mono font-medium tracking-wider uppercase backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
+            <span>Free for Nigerian university students</span>
+            <span className="text-[10px] bg-brand-600 text-white px-2 py-0.5 rounded-full font-bold">
               LAUNCH
             </span>
           </div>
 
           <h2 className="text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight mb-5">
-            Your ideas deserve a{" "}
-            <span className="font-serif italic font-normal text-rose-400 block sm:inline">
-              better direction.
+            Your final year.{" "}
+            <span className="font-accent font-medium tracking-tight text-brand-400 block sm:inline">
+              A clearer path.
             </span>
           </h2>
 
           <p className="text-neutral-300 text-sm leading-relaxed mb-8">
-            Acadence configures its rubric analysis, literature matrices, and
-            methodology guidance specifically to your university degree.
+            Set up your academic profile and Acadence shapes its guidance
+            around your department&apos;s requirements — from topic to final
+            export.
           </p>
 
           {/* 3 Core Platform Pillars */}
           <div className="space-y-3.5">
             {[
               {
-                title: "Zero Hallucination Standard",
-                desc: "All citations connect to genuine DOIs indexed in Scopus, WoS, and PubMed.",
+                title: "Traceable, honest sources",
+                desc: "Claims link to their sources, and anything unverified is clearly labelled — never invented.",
               },
               {
-                title: "10 Department Frameworks",
-                desc: "Pre-calibrated rubrics for Computer Science, Economics, Mass Comm, Engineering & more.",
+                title: "Built for every faculty",
+                desc: "Sciences, arts, social sciences, management, engineering, health and technology.",
               },
               {
-                title: "Defense Deck Scaffolding",
-                desc: "Move confidently from problem statement to oral defense slides and Word/PDF exports.",
+                title: "Guided, section by section",
+                desc: "Develop each chapter with your AI supervisor, approve it, then export to DOCX or PDF.",
               },
             ].map((pillar, i) => (
               <div
                 key={i}
                 className="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3.5 flex items-start gap-3"
               >
-                <div className="w-6 h-6 rounded-full bg-rose-600/90 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                <div className="w-6 h-6 rounded-full bg-brand-600/90 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <Check size={12} />
                 </div>
                 <div>
@@ -195,9 +194,9 @@ export default function SignupPage() {
         <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400 font-mono">
           <div className="flex items-center gap-2">
             <ShieldCheck size={14} className="text-emerald-400" />
-            <span>Academic Ethics Guaranteed</span>
+            <span>No fabricated sources or data</span>
           </div>
-          <span className="text-neutral-500">100% Free at Launch</span>
+          <span className="text-neutral-500">Free at launch</span>
         </div>
       </div>
 
@@ -218,13 +217,13 @@ export default function SignupPage() {
         <div className="max-w-xl w-full mx-auto my-auto py-4">
           {/* Top Switch Link */}
           <div className="flex items-center justify-between mb-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F3EE] border border-[#E5E5E5] text-xs font-mono font-bold tracking-[0.2em] text-[#171717] uppercase">
-              <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory-deep border border-[#E5E5E5] text-xs font-mono font-bold tracking-[0.2em] text-[#171717] uppercase">
+              <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse" />
               <span>02 / SCHOLAR REGISTRATION</span>
             </div>
             <Link
               href="/login"
-              className="text-xs font-medium text-[#777777] hover:text-rose-600 transition-colors hidden sm:block"
+              className="text-xs font-medium text-[#777777] hover:text-brand-600 transition-colors hidden sm:block"
             >
               Already registered? <strong className="text-[#171717] underline">Log In</strong>
             </Link>
@@ -232,7 +231,7 @@ export default function SignupPage() {
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] leading-tight mb-2">
             Create your{" "}
-            <span className="font-serif italic font-normal text-rose-600">
+            <span className="font-accent font-medium tracking-tight text-brand-600">
               scholar profile.
             </span>
           </h1>
@@ -253,7 +252,7 @@ export default function SignupPage() {
                   setIsSuccess(true);
                 }, 1000);
               }}
-              className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#F5F3EE] text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
+              className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-ivory-deep text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -285,9 +284,9 @@ export default function SignupPage() {
                   setIsSuccess(true);
                 }, 1000);
               }}
-              className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#F5F3EE] text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
+              className="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-[#E5E5E5] bg-white hover:bg-ivory-deep text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
             >
-              <Building2 size={16} className="text-rose-600" />
+              <Building2 size={16} className="text-brand-600" />
               <span>University SSO Portal</span>
             </button>
           </div>
@@ -303,8 +302,8 @@ export default function SignupPage() {
 
           {/* Notifications */}
           {errorMessage && (
-            <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
+            <div className="mb-5 p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-800 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -343,7 +342,7 @@ export default function SignupPage() {
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Demilade Adebiyi"
                     required
-                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                   />
                 </div>
               </div>
@@ -366,7 +365,7 @@ export default function SignupPage() {
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="e.g. University of Oxford"
                     required
-                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                   />
                 </div>
               </div>
@@ -386,7 +385,7 @@ export default function SignupPage() {
                     id="discipline"
                     value={discipline}
                     onChange={(e) => setDiscipline(e.target.value)}
-                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-2.5 px-3.5 text-xs sm:text-sm text-[#171717] transition-all outline-none cursor-pointer"
+                    className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-2.5 px-3.5 text-xs sm:text-sm text-[#171717] transition-all outline-none cursor-pointer"
                   >
                     {disciplines.map((d) => (
                       <option key={d} value={d}>
@@ -443,7 +442,7 @@ export default function SignupPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@university.edu"
                   required
-                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-2.5 pl-10 pr-4 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-2.5 pl-10 pr-4 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                 />
               </div>
             </div>
@@ -467,7 +466,7 @@ export default function SignupPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters with numbers & symbols"
                   required
-                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-2.5 pl-10 pr-11 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-2.5 pl-10 pr-11 text-xs sm:text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                 />
                 <button
                   type="button"
@@ -481,7 +480,7 @@ export default function SignupPage() {
 
               {/* Dynamic Password Strength Indicator */}
               {password.length > 0 && (
-                <div className="mt-2.5 p-2.5 rounded-lg bg-[#F5F3EE] border border-[#E5E5E5]">
+                <div className="mt-2.5 p-2.5 rounded-lg bg-ivory-deep border border-[#E5E5E5]">
                   <div className="flex items-center justify-between text-[11px] font-mono mb-1.5">
                     <span className="text-[#777777]">Password Strength:</span>
                     <span className={`font-bold ${strength.text}`}>{strength.label}</span>
@@ -517,7 +516,7 @@ export default function SignupPage() {
                   type="checkbox"
                   checked={agreedToCharter}
                   onChange={(e) => setAgreedToCharter(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 rounded border-[#E5E5E5] text-rose-600 focus:ring-rose-500/20 cursor-pointer accent-rose-600 shrink-0"
+                  className="w-4 h-4 mt-0.5 rounded border-[#E5E5E5] text-brand-600 focus:ring-brand-500/20 cursor-pointer accent-brand-600 shrink-0"
                 />
                 <span className="text-xs text-[#333333] leading-relaxed">
                   I agree to the{" "}
@@ -531,7 +530,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isLoading || isSuccess}
-              className="w-full mt-3 py-3.5 px-6 rounded-full bg-[#171717] hover:bg-rose-950 text-white text-sm font-semibold tracking-wide transition-all hover:scale-[1.01] hover:shadow-[0_10px_25px_-5px_rgba(225,29,72,0.35)] flex items-center justify-center gap-2 border border-transparent hover:border-rose-500/40 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full mt-3 py-3.5 px-6 rounded-full bg-[#171717] hover:bg-brand-950 text-white text-sm font-semibold tracking-wide transition-all hover:scale-[1.01] hover:shadow-[0_10px_25px_-5px_rgba(63,93,136,0.35)] flex items-center justify-center gap-2 border border-transparent hover:border-brand-500/40 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
@@ -543,7 +542,7 @@ export default function SignupPage() {
               ) : (
                 <>
                   <span>Create Free Scholar Account</span>
-                  <ArrowRight size={16} className="text-rose-400" />
+                  <ArrowRight size={16} className="text-brand-400" />
                 </>
               )}
             </button>
@@ -555,7 +554,7 @@ export default function SignupPage() {
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-bold text-[#171717] hover:text-rose-600 transition-colors ml-1"
+                className="font-bold text-[#171717] hover:text-brand-600 transition-colors ml-1"
               >
                 Log in to your workspace →
               </Link>

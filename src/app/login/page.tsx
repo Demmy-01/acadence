@@ -12,7 +12,6 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Sparkles,
   ArrowLeft,
   Building2,
 } from "lucide-react";
@@ -50,7 +49,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] flex flex-col lg:flex-row selection:bg-rose-500 selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] flex flex-col lg:flex-row selection:bg-brand-500 selection:text-white">
       {/* LEFT COLUMN: Visual & Intellectual Editorial Showcase (Desktop) */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-[#171717] text-white flex-col justify-between p-12 lg:p-16 overflow-hidden">
         {/* Ambient atmospheric photo background */}
@@ -59,7 +58,7 @@ export default function LoginPage() {
             src="/images/hero-library-architecture.jpg"
             alt="Classical Academic Library"
             fill
-            priority
+            preload
             sizes="50vw"
             className="object-cover"
           />
@@ -67,7 +66,7 @@ export default function LoginPage() {
 
         {/* Gradient overlays for editorial contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/80 to-[#171717]/60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-rose-900/25 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/25 via-transparent to-transparent" />
 
         {/* Top Header: Brand Logo & Back Link */}
         <div className="relative z-10 flex items-center justify-between">
@@ -84,67 +83,45 @@ export default function LoginPage() {
 
         {/* Center: Editorial Monograph Statement & Research Badge */}
         <div className="relative z-10 my-auto py-12 max-w-lg">
-          <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/30 text-rose-300 text-xs font-mono font-medium tracking-wider uppercase backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            <span>The Intelligent Workspace</span>
-            <span className="text-[10px] bg-rose-600 text-white px-2 py-0.5 rounded-full font-bold">
-              2026
-            </span>
+          <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-brand-950/80 border border-brand-500/30 text-brand-300 text-xs font-mono font-medium tracking-wider uppercase backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
+            <span>Your project workspace</span>
           </div>
 
           <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
-            Return to your research with{" "}
-            <span className="font-serif italic font-normal text-rose-400 block sm:inline">
+            Pick up your project with{" "}
+            <span className="font-accent font-medium tracking-tight text-brand-400 block sm:inline">
               complete clarity.
             </span>
           </h2>
 
           <p className="text-neutral-300 text-base leading-relaxed mb-8">
-            Your literature matrix, chapter drafts, methodology frameworks, and
-            supervisor feedback annotations are synchronized and awaiting your
-            next milestone.
+            Your chapters, sources, project brief and AI supervisor are
+            saved together and ready for your next step.
           </p>
 
-          {/* Testimonial / Scholar Card */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl">
-            <div className="flex items-start gap-3.5">
-              <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-rose-400/40">
-                <Image
-                  src="/images/hero-scholar.jpg"
-                  alt="Researcher"
-                  fill
-                  sizes="60px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                  <p className="text-xs font-bold text-white tracking-tight">
-                    Sarah M. Jenkins
-                  </p>
-                  <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <CheckCircle2 size={10} /> Verified Ph.D.
-                  </span>
-                </div>
-                <p className="text-[11px] text-neutral-300 leading-snug font-normal line-clamp-2">
-                  "Acadence helped me synthesize 42 empirical papers for Chapter
-                  02 in three days. My advisor praised the structural coherence."
-                </p>
-                <p className="text-[10px] font-mono text-rose-400 mt-1">
-                  Imperial College London • Computational Linguistics
-                </p>
-              </div>
-            </div>
-          </div>
+          {/* What is waiting in the workspace (illustrative, no testimonials) */}
+          <ul className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-2xl space-y-3">
+            {[
+              "Your next recommended step, ready when you are",
+              "Drafts, sources and review notes exactly where you left them",
+              "Version history, so earlier drafts are always recoverable",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-neutral-200 leading-snug">
+                <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Bottom Colophon & Standards */}
         <div className="relative z-10 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-neutral-400 font-mono">
           <div className="flex items-center gap-2">
             <ShieldCheck size={14} className="text-emerald-400" />
-            <span>256-bit Institutional Encryption</span>
+            <span>Secure, private sign-in</span>
           </div>
-          <span className="text-neutral-500">Scopus • WoS • IEEE Indexed</span>
+          <span className="text-neutral-500">Free at launch</span>
         </div>
       </div>
 
@@ -164,14 +141,14 @@ export default function LoginPage() {
         {/* Main Content Area */}
         <div className="max-w-md w-full mx-auto my-auto py-6">
           {/* Section Pill */}
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-[#F5F3EE] border border-[#E5E5E5] text-xs font-mono font-bold tracking-[0.2em] text-[#171717] uppercase">
-            <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-ivory-deep border border-[#E5E5E5] text-xs font-mono font-bold tracking-[0.2em] text-[#171717] uppercase">
+            <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse" />
             <span>01 / SECURE ACCESS</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] leading-tight mb-3">
             Welcome back to your{" "}
-            <span className="font-serif italic font-normal text-rose-600">
+            <span className="font-accent font-medium tracking-tight text-brand-600">
               workspace.
             </span>
           </h1>
@@ -192,7 +169,7 @@ export default function LoginPage() {
                   setIsSuccess(true);
                 }, 1000);
               }}
-              className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#F5F3EE] text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
+              className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-ivory-deep text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -224,9 +201,9 @@ export default function LoginPage() {
                   setIsSuccess(true);
                 }, 1000);
               }}
-              className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-[#F5F3EE] text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
+              className="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:bg-ivory-deep text-xs font-semibold text-[#171717] transition-all hover:scale-[1.01] shadow-2xs group"
             >
-              <Building2 size={16} className="text-rose-600" />
+              <Building2 size={16} className="text-brand-600" />
               <span>University SSO (.edu)</span>
             </button>
           </div>
@@ -242,8 +219,8 @@ export default function LoginPage() {
 
           {/* Error / Success Notifications */}
           {errorMessage && (
-            <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
+            <div className="mb-5 p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-800 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600 shrink-0" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -281,7 +258,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@university.edu"
                   required
-                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-3 pl-10 pr-4 text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-10 pr-4 text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                 />
               </div>
             </div>
@@ -301,7 +278,7 @@ export default function LoginPage() {
                     e.preventDefault();
                     alert("A password reset link will be sent to your institutional email.");
                   }}
-                  className="text-xs font-medium text-rose-600 hover:text-rose-800 transition-colors"
+                  className="text-xs font-medium text-brand-600 hover:text-brand-800 transition-colors"
                 >
                   Forgot password?
                 </a>
@@ -317,7 +294,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   required
-                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 rounded-xl py-3 pl-10 pr-11 text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
+                  className="w-full bg-[#FFFFFF] border border-[#E5E5E5] focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl py-3 pl-10 pr-11 text-sm text-[#171717] placeholder:text-[#777777] transition-all outline-none"
                 />
                 <button
                   type="button"
@@ -337,7 +314,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#E5E5E5] text-rose-600 focus:ring-rose-500/20 cursor-pointer accent-rose-600"
+                  className="w-4 h-4 rounded border-[#E5E5E5] text-brand-600 focus:ring-brand-500/20 cursor-pointer accent-brand-600"
                 />
                 <span className="text-xs text-[#333333]">
                   Keep me signed in for 30 days
@@ -349,7 +326,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading || isSuccess}
-              className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#171717] hover:bg-rose-950 text-white text-sm font-semibold tracking-wide transition-all hover:scale-[1.01] hover:shadow-[0_10px_25px_-5px_rgba(225,29,72,0.35)] flex items-center justify-center gap-2 border border-transparent hover:border-rose-500/40 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#171717] hover:bg-brand-950 text-white text-sm font-semibold tracking-wide transition-all hover:scale-[1.01] hover:shadow-[0_10px_25px_-5px_rgba(63,93,136,0.35)] flex items-center justify-center gap-2 border border-transparent hover:border-brand-500/40 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
@@ -361,7 +338,7 @@ export default function LoginPage() {
               ) : (
                 <>
                   <span>Sign In to Workspace</span>
-                  <ArrowRight size={16} className="text-rose-400" />
+                  <ArrowRight size={16} className="text-brand-400" />
                 </>
               )}
             </button>
@@ -373,7 +350,7 @@ export default function LoginPage() {
               New to Acadence?{" "}
               <Link
                 href="/signup"
-                className="font-bold text-[#171717] hover:text-rose-600 transition-colors ml-1"
+                className="font-bold text-[#171717] hover:text-brand-600 transition-colors ml-1"
               >
                 Create your scholar account →
               </Link>

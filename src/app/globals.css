@@ -1,23 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/instrumentserif/v4/jizBRFtNs2ka5fCjZ0oD0PSe.woff2")
-    format("woff2");
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("https://fonts.gstatic.com/s/instrumentserif/v4/jizHRFtNs2ka5fCjZ0oD0OquaA.woff2")
-    format("woff2");
-}
-
 :root {
   --color-primary-black: #171717;
   --color-warm-offwhite: #f5f3ee;
@@ -37,8 +19,26 @@
   --color-surface: var(--color-pure-white);
   --color-offwhite: var(--color-warm-offwhite);
 
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  /* Ivory backgrounds (brand brief §7.2) */
+  --color-ivory: #faf7f0;
+  --color-ivory-deep: #f2ede2;
+
+  /* Restrained muted-blue accent — used sparingly for actions, links and status */
+  --color-brand-50: #f2f5fa;
+  --color-brand-100: #e3eaf4;
+  --color-brand-200: #c8d5e8;
+  --color-brand-300: #a2b6d4;
+  --color-brand-400: #7792bb;
+  --color-brand-500: #56749f;
+  --color-brand-600: #3f5d88;
+  --color-brand-700: #344d71;
+  --color-brand-800: #2c405d;
+  --color-brand-900: #26364e;
+  --color-brand-950: #182233;
+
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  /* Accent display face for highlighted headline words */
+  --font-accent: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
 }
 
 html {
@@ -52,7 +52,7 @@ html {
 }
 
 body {
-  background-color: var(--color-pure-white);
+  background-color: var(--color-ivory);
   color: var(--color-primary-black);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -64,7 +64,7 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-pure-white);
+  background: var(--color-ivory);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-light-grey);
@@ -72,6 +72,18 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-medium-grey);
+}
+
+/* Visible keyboard focus (muted-blue accent from the brand brief) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-600) !important;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Offset anchor jumps so the fixed navigation doesn't cover section headings */
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 /* Selection */
@@ -163,18 +175,60 @@ body {
 .card-orbit-4 { animation: orbit-4 27s linear infinite; }
 .card-orbit-5 { animation: orbit-5 29s linear infinite; }
 
-@media (max-width: 1024px) {
-  @keyframes orbit-mobile {
-    0%, 100% { transform: translateY(0px) scale(0.95); }
-    50% { transform: translateY(-8px) scale(0.95); }
-  }
-  .card-orbit-0, .card-orbit-1, .card-orbit-2, .card-orbit-3, .card-orbit-4, .card-orbit-5 {
-    animation: orbit-mobile 4s ease-in-out infinite !important;
-  }
-}
-
+/* Reduced motion: park the cards in a calm static ring instead of orbiting */
 @media (prefers-reduced-motion: reduce) {
   .card-orbit-0, .card-orbit-1, .card-orbit-2, .card-orbit-3, .card-orbit-4, .card-orbit-5 {
     animation: none !important;
+    z-index: 30;
   }
+  .card-orbit-0 { transform: translate(370px, -40px); }
+  .card-orbit-1 { transform: translate(320px, 110px); }
+  .card-orbit-2 { transform: translate(-330px, 110px); }
+  .card-orbit-3 { transform: translate(-370px, -40px); }
+  .card-orbit-4 { transform: translate(-300px, -170px); }
+  .card-orbit-5 { transform: translate(300px, -170px); }
+}
+
+/* Reduced motion: stop decorative pulses and pings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* Hero entrance — pure CSS so the headline (LCP element) animates before hydration */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+}
+
+/* Long-form legal text (Terms, Privacy) */
+.legal-prose {
+  color: #3a3a3a;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.legal-prose > * + * {
+  margin-top: 1rem;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose ul > li + li {
+  margin-top: 0.4rem;
+}
+.legal-prose li::marker {
+  color: var(--color-brand-500);
+}
+.legal-prose strong {
+  color: #171717;
+  font-weight: 600;
 }
