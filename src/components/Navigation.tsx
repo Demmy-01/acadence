@@ -7,6 +7,7 @@ import GlassLogo from "@/components/GlassLogo";
 
 // Mirrors the brief's public IA: Features, How it works, Academic coverage, FAQ.
 // Links are absolute (route + hash) so they work from either page.
+
 const navLinks = [
   { name: "Features", href: "/platform#features" },
   { name: "How it works", href: "/platform#how-it-works" },
